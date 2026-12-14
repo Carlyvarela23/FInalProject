@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <meta name="description" content="Workout Tracker for Busy College Students">
+        <meta name="author" content="Carly Varela">
+
+        <title>CollegeFit - Workout Tracker for College Students</title>
+
+        <link rel="icon" type="image/x-icon" href="assets/workout.png">
+   
+   <!-- Bootstrap v5.3.8 -->
+   <!-- LOAD BOOTSTRAP CSS - DO NOT DELETE -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">     
+   <!-- END LOADING BOOTSTRAP CSS -->
+
+      
+    <!-- Custom styles -->
+    <link href="style.css" rel="stylesheet">
+    <!-- 
+    AI Use: I used AI for a good amount of the style.css portion. I would ask it how to get the website to look a certain way. Getting the boxes to outline each workout was a struggle, so I asked ChatGPT how to outline each individual and that was helpful. I asked about the spacing of the website to make sure it was not only responsive but looked clean in many different aspects.
+    -->
+
+
+
+    </head>
+    <body id="page-top">
+        <!-- Navigation-->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top" id="mainNav">
+            <div class="container px-4">
+                <a class="navbar-brand" href="#page-top">CollegeFit</a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+
+                <div class="collapse navbar-collapse" id="navbarResponsive">
+                    <ul class="navbar-nav ms-auto">
+                        <!-- The hrefs here must match the ID attribute of the corresponding divs/containers -->
+                        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#workouts">Workouts</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#tracker">Workout Tracker</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <main>
+        <!-- Header-->
+        <header class="bg-primary bg-gradient text-white">
+            <div class="container px-4 text-center">
+                <p class="eyebrow">FITNESS FOR COLLEGE STUDENTS</p>
+                <h1 class="fw-bold">Welcome to CollegeFit</h1>
+                <p class="lead hero-copy"> Between classes, work, and studying, finding time to exercise can be difficult.
+                    CollegeFit helps you choose a workout that fits your day.</p>
+                <a class="btn btn-lg btn-light" href="#workouts">Find a Workout</a>
+            </div>
+        </header>
+        <!-- About section - the ID attribute value here must match the corresponding href in navigation -->
+        <!-- For example - this section with id="about" must match the href="#about" in the navigation -->
+        <section id="about" class="hero-section">
+            <div class="container px-4 text-center">
+                <p class="eyebrow">FITNESS FOR COLLEGE STUDENTS</p>
+                <h1 class="fw-bold">Make time for <span> yourself.</span></h1>
+                <p class="lead hero-copy">
+                    Between classes, work, and studying, finding time to exercise can be difficult.
+                CollegeFit helps you choose a workout that fits into your busy days.</p>
+                    <a class="btn btn-light btn-lg" href="#workouts">Find a Workout.</a>
+                </div>
+            </section>
+
+            <!-- WEEKLY PROGRESS -->
+            <section id="home-progress" class="progress-section">
+                <div class="container px-4">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-9">
+                            <div class="progress-card">
+                                <div class="d-flex flex-wrap justify-content-between-align-items-center gap-2">
+                                    <div>
+                                        <p class="eyebrow mb-2"> KEEP IT CONSISTENT</p>
+                                        <h2 class="section-title mb-1">Your Weekly progress</h2>
+                                        <p class="text-muted mb-0" id="weeklymessage"> You have finished 0 of 3 workouts for the week.</p>
+                                    </div>
+                                    <span class="goal-label">Weekly goal: 3 workouts</span>
+                                </div>
+
+                                <div class="progress mt-4" role="progressbar"
+                                aria-label="weekly workout goal"
+                                aria-valuemin="0" aria-valuemax="100"
+                                aria-valuenow="0" id="progressTrack">
+                                <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+                            </div>
+
+                            <div class="row text-center mt-4">
+                                <div class="col-6">
+                                    <h3 id="workoutCount">0</h3>
+                                    <p class="stat-label">Workouts this week</p>
+                                </div>
+                                <div class=col-6>
+                                    <h3 id="totalMinutes">0</h3>
+                                    <p class="stat-label">Minutes this week</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Workouts -->
+        <section id="workouts" class="content-section">
+            <div class="container px-4">
+                <div class="section-heading text-center">
+                    <p class="eyebrow">FIND YOUR FIT</p>
+                    <h2 class="section-title">Choose your workout</h2>
+                    <p class="text-muted"> Pick a workout based on how much time you have available.</p>
+                </div>
+
+                <div class="filter-buttons justify-content-center mb-4" role="group" aria-label="Filter workouts by time">
+                    <button class="filter-btn active" type="button" data-time="all" aria-pressed="true">All</button>
+                    <button class="filter-btn" type="button" data-time="15" aria-pressed="false">15 Minutes</button>
+                    <button class="filter-btn" type="button" data-time="30" aria-pressed="false">30 Minutes</button>
+                    <button class="filter-btn" type="button" data-time="45" aria-pressed="false">45 Minutes</button>
+                </div>
+
+                <div class="row g-4" id="workoutList">
+                    <div class="col-md-6 col-lg-4 workout-item" data-time="15">
+                        <article class="workout-card h-100">
+                            <span class="duration-label"> 15 MINUTES</span>
+                            <h3>Quick Cardio</h3>
+                            <p>A short session to get your body moving on a busy day.</p>
+                            <button class="btn btn-outline-primary start-btn" type="button" data-name="Quick Cardio" data-duration="15"> Select workout
+                            </button>
+                        </article>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 workout-item" data-time="15">
+                        <article class="workout-card h-100">
+                            <span class="duration-label"> 15 MINUTES</span>
+                            <h3> Quick Core</h3>
+                            <p>A focused workout on your core.</p>
+                            <button class="btn btn-outline-primary start-btn"
+                            type="button" data-name="Core" data-duration="15"> Select workout</button>
+                        </article>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 workout-item" data-time="30">
+                        <article class="workout-card h-100">
+                            <span class="duration-label">30 MINUTES</span>
+                            <h3>Modifided Push Day</h3>
+                            <p>A quick workout to focus on building strength in your chest, shoulders, and triceps.</p>
+                            <button class="btn btn-outline-primary start-btn"
+                                    type="button" data-name="Mod Push" data-duration="30">
+                                Select workout
+                            </button>
+                        </article>
+                    </div>                        
+                       
+                       <div class="col-md-6 col-lg-4 workout-item" data-time="30">
+                        <article class="workout-card h-100">
+                            <span class="duration-label">30 MINUTES</span>
+                            <h3>Modifided Pull Day</h3>
+                            <p>A quick workout to focus on building strength in your back and biceps.</p>
+                            <button class="btn btn-outline-primary start-btn"
+                                    type="button" data-name="Mod Pull" data-duration="30">
+                                Select workout
+                            </button>
+                        </article>
+                    </div>     
+
+                    <div class="col-md-6 col-lg-4 workout-item" data-time="30">
+                        <article class="workout-card h-100">
+                            <span class="duration-label">30 MINUTES</span>
+                            <h3>Modifided Leg Day</h3>
+                            <p>A quick workout to focus on building strength in your legs.</p>
+                            <button class="btn btn-outline-primary start-btn"
+                                    type="button" data-name="Mod Legs" data-duration="30">
+                                Select workout
+                            </button>
+                        </article>
+                    </div> 
+
+                     <div class="col-md-6 col-lg-4 workout-item" data-time="30">
+                        <article class="workout-card h-100">
+                            <span class="duration-label">30 MINUTES</span>
+                            <h3>Cardio</h3>
+                            <p>Any cardio of your choosing to get your body moving.</p>
+                            <button class="btn btn-outline-primary start-btn"
+                                    type="button" data-name="Cardio" data-duration="30">
+                                Select workout
+                            </button>
+                        </article>
+                    </div>   
+
+                    <div class="col-md-6 col-lg-4 workout-item" data-time="45">
+                        <article class="workout-card h-100">
+                            <span class="duration-label">45 MINUTES</span>
+                            <h3>Push Day</h3>
+                            <p>Fully train your chest, shoulders, and triceps.</p>
+                            <button class="btn btn-outline-primary start-btn"
+                                    type="button" data-name="Push" data-duration="45">
+                                Select workout
+                            </button>
+                        </article>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 workout-item" data-time="45">
+                        <article class="workout-card h-100">
+                            <span class="duration-label">45 MINUTES</span>
+                            <h3>Pull Day</h3>
+                            <p>Fully train your back and biceps.</p>
+                            <button class="btn btn-outline-primary start-btn"
+                                    type="button" data-name="Pull" data-duration="45">
+                                Select workout
+                            </button>
+                        </article>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 workout-item" data-time="45">
+                        <article class="workout-card h-100">
+                            <span class="duration-label">45 MINUTES</span>
+                            <h3>Leg Day</h3>
+                            <p>Fully train your legs.</p>
+                            <button class="btn btn-outline-primary start-btn"
+                                    type="button" data-name="Legs" data-duration="45">
+                                Select workout
+                            </button>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Workout logging -->
+        <section id="tracker" class="content-section tracker-section">
+            <div class="container px-4">
+                <div class="section-heading text-center">
+                    <p class="eyebrow"> TRACK YOUR PROGRESS</p>
+                    <h2 class="section-title">Log your workout</h2>
+                    <p class="text-muted">Record what you completed and keep yourself accountablt and motivated.</p>
+
+                    <div class="row justify-content-center">
+                        <div class="col-lg-7">
+                            <div class="tracker-card">
+                                <form id="workoutForm">
+                                    <div class="mb-3">
+                                        <label for="workoutName" class="form-label">Workout name</label>
+                                        <input type="text" class="form-control" id="workoutName" placeholder="Example: Push Day" required>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="duration" class="form-label"> Duration (minutes)</label>
+                                            <input type="number" class="form-control" id="duration" min="1" max="120" placeholder="30" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="workoutDate" class="form-label">Date</label>
+                                            <input type="date" class="form-control" id="workoutDate" required>
+                                        </div>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-primary w-100">Save Workout</button>
+                                    <p id="message" class="form-message text-center mt-3 mb-0" role="status" aria-live="polite"></p>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row justify-content-center mt-4">
+                        <div class="col-lg-7">
+                            <div class="history-card">
+                                <h3 class="section-title">Recent workouts</h3>
+                                <div id="workoutHistory">
+                                    <p class="text-muted mb-0">No workouts logged yet. Choose a workout to get started!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+        <!-- Footer-->
+        <footer class="site-footer">
+            <div class="container px-4">
+                <p class="fw-bold mb-1">CollegeFit</p>
+                <p class="mb-0"> Your schedule. Your Workout. Your time.</p>
+            </div>
+        </footer>
+
+
+
+
+
+        <!-- LOAD BOOTSTRAP JAVASCRIPT - DO NOT DELETE -->
+       <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+        <!-- END LOADING BOOTSTRAP JAVASCRIPT -->
+        <!-- JAVASCRIPT THAT MAKES THE SCROLLING MAGIC HAPPEN - DO NOT DELETE -->
+        <script src="js/scripts.js"></script>
+        <!-- END LOADING JAVASCRIPT -->
+    </body>
+</html>
